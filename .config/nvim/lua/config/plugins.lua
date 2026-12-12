@@ -4,6 +4,8 @@ vim.pack.add({
   "https://github.com/ibhagwan/fzf-lua",
   "https://github.com/folke/which-key.nvim",
   "https://github.com/folke/snacks.nvim",
+  "https://github.com/nvim-lua/plenary.nvim",
+  "https://github.com/mikavilpas/yazi.nvim",
 })
 
 local fzf = require("fzf-lua")
@@ -24,3 +26,11 @@ require("snacks").setup({ lazygit = {} })
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
 map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit log" })
 map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit file history" })
+
+vim.api.nvim_create_autocmd("UIEnter", {
+  callback = function()
+    require("yazi").setup({ open_for_directories = true })
+  end,
+})
+
+map("n", "<leader>e", function() require("yazi").yazi() end, { desc = "Yazi" })

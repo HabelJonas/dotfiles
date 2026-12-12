@@ -1,6 +1,7 @@
 -- Leader must be set before any mappings
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+vim.g.loaded_netrwPlugin = 1
 
 require("config.options")
 require("config.keymaps")
