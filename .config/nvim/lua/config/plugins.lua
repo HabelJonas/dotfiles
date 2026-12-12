@@ -2,6 +2,8 @@
 vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/ibhagwan/fzf-lua",
+  "https://github.com/folke/which-key.nvim",
+  "https://github.com/folke/snacks.nvim",
 })
 
 local fzf = require("fzf-lua")
@@ -12,3 +14,13 @@ map("n", "<leader>ff", fzf.files, { desc = "Find files" })
 map("n", "<leader>fg", fzf.live_grep, { desc = "Live grep" })
 map("n", "<leader>fb", fzf.buffers, { desc = "Buffers" })
 map("n", "<leader>fh", fzf.helptags, { desc = "Help tags" })
+
+require("which-key").setup()
+
+-- Only the lazygit module of snacks is used; other modules stay disabled.
+-- snacks writes its lazygit theme to stdpath("cache") but doesn't create it.
+vim.fn.mkdir(vim.fn.stdpath("cache"), "p")
+require("snacks").setup({ lazygit = {} })
+map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
+map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit log" })
+map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit file history" })
