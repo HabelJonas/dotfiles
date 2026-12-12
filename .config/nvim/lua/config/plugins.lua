@@ -9,31 +9,29 @@ vim.pack.add({
   "https://github.com/sphamba/smear-cursor.nvim",
 })
 
+-- Fzf setup
 local fzf = require("fzf-lua")
 fzf.setup({})
-
 local map = vim.keymap.set
 map("n", "<leader><leader>", fzf.files, { desc = "Find files" })
 map("n", "<leader>ff", fzf.live_grep, { desc = "Live grep" })
 map("n", "<leader>bb", fzf.buffers, { desc = "Buffers" })
 map("n", "<leader>fh", fzf.helptags, { desc = "Help tags" })
 
-require("which-key").setup()
-
--- Only the lazygit module of snacks is used; other modules stay disabled.
--- snacks writes its lazygit theme to stdpath("cache") but doesn't create it.
+-- Snack setup (mostly lazygit)
 vim.fn.mkdir(vim.fn.stdpath("cache"), "p")
 require("snacks").setup({ lazygit = {} })
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
 map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit log" })
 map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit file history" })
 
+-- Yazi setup
 vim.api.nvim_create_autocmd("UIEnter", {
   callback = function()
     require("yazi").setup({ open_for_directories = true })
   end,
 })
-
 map("n", "<leader>e", function() require("yazi").yazi() end, { desc = "Yazi" })
 
+require("which-key").setup()
 require("smear_cursor").setup()
