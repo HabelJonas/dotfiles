@@ -1,0 +1,12 @@
+{
+  "plugins": {
+    "fzf-lua": {
+      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "src": "https://github.com/ibhagwan/fzf-lua"
+    },
+    "nvim-lspconfig": {
+      "rev": "679e0746bcc04d523235fe5c3af5a11bd5edf75d",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    }
+  }
+}
