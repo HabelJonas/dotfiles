@@ -6,6 +6,7 @@ vim.pack.add({
   "https://github.com/folke/snacks.nvim",
   "https://github.com/nvim-lua/plenary.nvim",
   "https://github.com/mikavilpas/yazi.nvim",
+  "https://github.com/sphamba/smear-cursor.nvim",
 })
 
 local fzf = require("fzf-lua")
@@ -34,3 +35,5 @@ vim.api.nvim_create_autocmd("UIEnter", {
 })
 
 map("n", "<leader>e", function() require("yazi").yazi() end, { desc = "Yazi" })
+
+require("smear_cursor").setup()
