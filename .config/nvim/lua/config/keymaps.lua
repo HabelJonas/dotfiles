@@ -3,7 +3,11 @@ local map = vim.keymap.set
 map("n", "<Esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 map("n", "<leader>w", "<cmd>write<cr>", { desc = "Save" })
 map("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit" })
-map("n", "<leader>wc", "<cmd>close<cr>", { desc = "Close a split window" })
+
+-- Managing buffers
+map("n", "<leader>bc", "<cmd>close<cr>", { desc = "Close a split window" })
+map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Go to previous buffer" })
+map("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Go to next buffer" })
 
 -- Window navigation
 map("n", "<C-h>", "<C-w>h")
