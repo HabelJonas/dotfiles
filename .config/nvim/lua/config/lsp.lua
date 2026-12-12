@@ -14,5 +14,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- 0.12 already maps grn (rename), gra (code action), grr (references), K (hover)
     map("gd", vim.lsp.buf.definition, "Go to definition")
     map("<leader>cf", vim.lsp.buf.format, "Format buffer")
+
+    local client = vim.lsp.get_client_by_id(ev.data.client_id)
+    if not client then return end
+    vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
   end,
 })

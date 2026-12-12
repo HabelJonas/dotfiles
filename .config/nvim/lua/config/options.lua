@@ -21,3 +21,5 @@ opt.splitright = true
 opt.splitbelow = true
 opt.termguicolors = true
 opt.updatetime = 250
+
+opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
