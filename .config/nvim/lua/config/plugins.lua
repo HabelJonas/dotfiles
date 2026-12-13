@@ -7,7 +7,12 @@ vim.pack.add({
   "https://github.com/nvim-lua/plenary.nvim",
   "https://github.com/mikavilpas/yazi.nvim",
   "https://github.com/sphamba/smear-cursor.nvim",
+  "https://github.com/folke/tokyonight.nvim",
 })
+
+-- Colorscheme
+require("tokyonight").setup()
+vim.cmd.colorscheme("tokyonight")
 
 -- Fzf setup
 local fzf = require("fzf-lua")
