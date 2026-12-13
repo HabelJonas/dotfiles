@@ -21,5 +21,14 @@ opt.splitright = true
 opt.splitbelow = true
 opt.termguicolors = true
 opt.updatetime = 250
+opt.swapfile = false
 
 opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
+
+-- Briefly highlight yanked text
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
+  callback = function()
+    vim.hl.hl_op({ timeout = 200 })
+  end,
+})
