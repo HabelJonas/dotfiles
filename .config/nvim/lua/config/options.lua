@@ -11,6 +11,7 @@ opt.expandtab = true
 opt.shiftwidth = 2
 opt.tabstop = 2
 opt.smartindent = true
+opt.winborder = "rounded"
 
 opt.ignorecase = true
 opt.smartcase = true
@@ -29,6 +30,6 @@ opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
   callback = function()
-    vim.hl.hl_op({ timeout = 200 })
+    vim.hl.on_yank({ timeout = 200 })
   end,
 })

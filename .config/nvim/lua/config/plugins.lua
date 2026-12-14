@@ -8,6 +8,13 @@ vim.pack.add({
   "https://github.com/mikavilpas/yazi.nvim",
   "https://github.com/sphamba/smear-cursor.nvim",
   "https://github.com/folke/tokyonight.nvim",
+  "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/windwp/nvim-autopairs",
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "rust" },
+  callback = function() vim.treesitter.start() end,
 })
 
 -- Colorscheme
@@ -40,3 +47,4 @@ map("n", "<leader>e", function() require("yazi").yazi() end, { desc = "Yazi" })
 
 require("which-key").setup()
 require("smear_cursor").setup()
+require("nvim-autopairs").setup()
