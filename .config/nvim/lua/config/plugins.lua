@@ -10,6 +10,9 @@ vim.pack.add({
   "https://github.com/folke/tokyonight.nvim",
   "https://github.com/nvim-treesitter/nvim-treesitter",
   "https://github.com/windwp/nvim-autopairs",
+  "https://github.com/sindrets/diffview.nvim",
+  "https://github.com/lewis6991/gitsigns.nvim",
+  "https://github.com/nvim-tree/nvim-web-devicons",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -36,6 +39,21 @@ require("snacks").setup({ lazygit = {} })
 map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
 map("n", "<leader>gl", function() Snacks.lazygit.log() end, { desc = "Lazygit log" })
 map("n", "<leader>gf", function() Snacks.lazygit.log_file() end, { desc = "Lazygit file history" })
+
+-- Diffview
+map("n", "<leader>gd", "<cmd>DiffviewOpen<cr>", { desc = "Diff view" })
+map("n", "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", { desc = "File history (diff)" })
+map("n", "<leader>gq", "<cmd>DiffviewClose<cr>", { desc = "Close diff view" })
+
+-- Gitsigns
+local gs = require("gitsigns")
+gs.setup()
+map("n", "]h", function() gs.nav_hunk("next") end, { desc = "Next hunk" })
+map("n", "[h", function() gs.nav_hunk("prev") end, { desc = "Prev hunk" })
+map("n", "<leader>gp", gs.preview_hunk_inline, { desc = "Preview hunk" })
+map("n", "<leader>gs", gs.stage_hunk, { desc = "Stage/unstage hunk" })
+map("n", "<leader>gr", gs.reset_hunk, { desc = "Reset hunk" })
+map("n", "<leader>gb", gs.blame_line, { desc = "Blame line" })
 
 -- Yazi setup
 vim.api.nvim_create_autocmd("UIEnter", {
